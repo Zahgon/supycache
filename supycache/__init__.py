@@ -25,17 +25,13 @@ def get_default_backend():
     (caching) object that has at least the `.get()`, `.set()` and `.delete()`
     methods.
     """
-    global default_backend
-    if not default_backend:
-        default_backend = DictCache()
-    return default_backend
+    pass
 
 
 def set_default_backend(backend):
     """Sets the `default_backend`.
     """
-    global default_backend
-    default_backend = backend
+    pass
 
 
 def supycache(**options):
@@ -62,19 +58,4 @@ def supycache(**options):
         caught.
 
     """
-    recognized_options = {'backend',
-                          'cache_key',
-                          'expire_key',
-                          'ignore_errors',
-                          }
-
-    if recognized_options.isdisjoint(options):
-        raise KeyError('expecting one of %s as an argument' %
-                       ', '.join(recognized_options))
-
-    backend = options.pop('backend', get_default_backend())
-
-    def prepare_inner(function):
-        cdf = CacheDecoratorFactory(backend, **options)
-        return cdf(function)
-    return prepare_inner
+    pass

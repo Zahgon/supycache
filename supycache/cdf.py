@@ -24,37 +24,8 @@ class CacheDecoratorFactory:
 
     def _expiry_wrapper(self, func):
         @wraps(func)
-        def cache_deleter(*args, **kwargs):
-            key = self.key(*args, **kwargs) if callable(self.key) \
-                else self.key.format(*args, **kwargs)
-            try:
-                self._backend.delete(key)
-            except:
-                if not self.ignore_errors:
-                    raise
-
-            return func(*args, **kwargs)
-        return cache_deleter
+        pass
 
     def _caching_wrapper(self, func):
         @wraps(func)
-        def cache_setter(*args, **kwargs):
-            result = None
-            key = self.key(*args, **kwargs) if callable(self.key) \
-                else self.key.format(*args, **kwargs)
-            try:
-                result = self._backend.get(key)
-            except:
-                if not self.ignore_errors:
-                    raise
-
-            if not result:
-                result = func(*args, **kwargs)
-                try:
-                    self._backend.set(key, result)
-                except:
-                    if not self.ignore_errors:
-                        raise
-
-            return result
-        return cache_setter
+        pass
